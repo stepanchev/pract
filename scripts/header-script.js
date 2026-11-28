@@ -2,7 +2,7 @@
 const themeSwitch = document.getElementById("them-switch");
 
 themeSwitch.addEventListener("click", () => {
-  const moonMode = document.querySelector(".lucide-moon");
+  const moonMode = document.querySelector(".preview-icon");
   const sunMode = document.querySelector(".lucide-sun");
 
   moonMode.classList.toggle("hidden");
