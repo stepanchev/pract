@@ -1,7 +1,9 @@
 :root {
-  --background-color: #ffffff;
+  --background-color: #e6e6e6;
   --text-color: #2c3133;
   --text-size: 15px;
+  --button-bg:#456B80;
+  --text-color-light:#FFFFFF
 }
 * {
   padding: 0;
@@ -23,6 +25,9 @@ body {
   user-select: none;
 }
 .header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
   justify-self: end;
 }
 .date-block {
@@ -40,4 +45,12 @@ body {
 }
 .hidden {
   display: none;
+}
+.additionally{
+  padding: 8px 16px;
+  background-color: var(--button-bg);
+  border: none;
+  border-radius: 3px;
+  color: var(--text-color-light);
+  cursor: pointer;
 }
