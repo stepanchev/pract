@@ -1,7 +1,7 @@
 .navigation-block {
   display: flex;
   flex-direction: column;
-  padding: 90px 0px;
+  padding: 40px 0px;
   row-gap: 40px;
 }
 .nav-bar {
