@@ -1,27 +1,31 @@
 //Переключение темы
 const themeSwitch = document.getElementById("them-switch");
+const moonIcon = themeSwitch.querySelector(".preview-icon:not(.lucide-sun)");
+const sunIcon = themeSwitch.querySelector(".lucide-sun");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  moonIcon.classList.toggle("hidden", theme === "dark");
+  sunIcon.classList.toggle("hidden", theme !== "dark");
+}
+setTheme(localStorage.getItem("theme") ?? "light");
 
 themeSwitch.addEventListener("click", () => {
-  const moonMode = document.querySelector(".preview-icon");
-  const sunMode = document.querySelector(".lucide-sun");
-
-  moonMode.classList.toggle("hidden");
-  sunMode.classList.toggle("hidden");
+  const theme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", theme);
+  setTheme(theme);
 });
 
-//Данные даты
 const date = new Date();
 
-const day = date.getDate();
-
-const month = date.toLocaleString("ru-RU", {
-  month: "long"
-});
-
-const weekday = date.toLocaleString("ru-RU", {
-  weekday: "long"
-});
-
-document.getElementById("day").textContent = day;
-document.getElementById("month").textContent = month;
-document.getElementById("weekday").textContent = weekday;
+document.getElementById("day").textContent = date.getDate();
+document.getElementById("month").textContent = date
+  .toLocaleDateString("ru-RU", { day: "numeric", month: "long" })
+  .split(" ")[1];
+document.getElementById("weekday").textContent = date.toLocaleDateString(
+  "ru-RU",
+  {
+    weekday: "long",
+  },
+);
