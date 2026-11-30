@@ -1,0 +1,12 @@
+{
+  "name": "uzga-news",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "admin": "node server/make-admin.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
