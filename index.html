@@ -390,7 +390,63 @@
               </svg>
             </button>
           </section>
-          <aside class="filters-container"></aside>
+          <aside class="filters-container">
+            <div class="filters">
+              <div class="filters__head">
+                <h2 class="filters__title">Фильтры</h2>
+                <button type="button" class="filters__reset">Сбросить</button>
+              </div>
+
+              <div class="filters__section">
+                <h3 class="filters__label">Популярные теги</h3>
+                <div class="filters__tags">
+                  <button type="button" class="filters__tag">#обновления</button>
+                  <button type="button" class="filters__tag">#люди</button>
+                  <button type="button" class="filters__tag">#обучение</button>
+                  <button type="button" class="filters__tag">#события</button>
+                  <button type="button" class="filters__tag">#сервисы</button>
+                  <button type="button" class="filters__tag">#знакомство</button>
+                  <button type="button" class="filters__tag">#стратегия</button>
+                  <button type="button" class="filters__tag">#культура</button>
+                </div>
+              </div>
+
+              <div class="filters__divider"></div>
+
+              <div class="filters__section filters__section--row">
+                <span class="filters__label filters__label--plain">Только закреплённые</span>
+                <label class="filters__switch">
+                  <input type="checkbox" class="filters__switch-input" aria-label="Только закреплённые" />
+                  <span class="filters__switch-track"></span>
+                </label>
+              </div>
+
+              <div class="filters__section">
+                <h3 class="filters__label">Период публикации</h3>
+                <div class="filters__select">
+                  <select class="filters__select-input" aria-label="Период публикации">
+                    <option value="all" selected>За всё время</option>
+                    <option value="day">За сегодня</option>
+                    <option value="week">За неделю</option>
+                    <option value="month">За месяц</option>
+                    <option value="year">За год</option>
+                  </select>
+                  <svg
+                    class="icon filters__select-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </main>
