@@ -80,377 +80,50 @@
       </div>
     </header>
     <main>
-      <div class="container">
+       <div class="container">
         <div class="navigation-block">
           <div class="news-title">
-            <h1>Новости</h1>
-            <button type="button" class="append-news-button">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="M12 5v14" />
-              </svg>
-              <span>Создать новость</span>
-            </button>
+            <h1>Главная</h1>
+            <span class="feed-head__count" id="today"></span>
           </div>
           <div class="nav-bar">
-            <ul>
-              <li>
-                <button type="button" class="nav-button active" data-category="all">
-                  Все новости
-                </button>
-              </li>
-              <li>
-                <button type="button" class="nav-button" data-category="company">Компания</button>
-              </li>
-              <li><button type="button" class="nav-button" data-category="team">Команда</button></li>
-              <li><button type="button" class="nav-button" data-category="events">События</button></li>
-            </ul>
-            <div class="search">
-              <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  class="lucide lucide-search preview-icon"
-                 aria-hidden="true">
-                  <path d="m21 21-4.34-4.34" />
-                  <circle cx="11" cy="11" r="8" /></svg>
-              <input type="search" placeholder="Поиск по новостям" aria-label="Поиск по новостям" />
+            <div class="search search--wide">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+              <input type="search" id="global-search" placeholder="Поиск по новостям, сотрудникам и документам" aria-label="Общий поиск" autocomplete="off" />
             </div>
           </div>
+          <div class="search-results" id="search-results" hidden></div>
         </div>
-      </div>
-      <div class="container">
-        <div class="news-layout">
-          <section class="news-feeds-block">
-            <article class="pinned" data-category="company">
-              <div class="pinned__head">
-                <span class="pinned__badge"
-                  ><svg
-                    class="icon icon--pin"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 17v5" />
-                    <path
-                      d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-                    /></svg
-                  >Закреплено</span
-                >
-                <button type="button" class="pinned__unpin">Открепить</button>
-              </div>
-              <div class="pinned__content">
-                <h2 class="pinned__title">
-                  Большие планы начинаются<br />с общей встречи
-                </h2>
-                <p class="pinned__text">
-                  Подведём итоги года и обсудим, что будем создавать дальше.<br />Встречаемся
-                  на общем собрании команды.
-                </p>
-                <div class="pinned__footer">
-                  <a href="#" class="pinned__link"
-                    >Читать новость
-                    <svg
-                      class="icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" /></svg
-                  ></a>
-                  <span class="pinned__meta">Компания · 27 ноября · 3 мин</span>
-                </div>
-              </div>
-              <div class="pinned__date">
-                <time class="pinned__day" datetime="2026-12-04T15:00">04</time>
-                <span class="pinned__month">ДЕКАБРЯ</span>
-                <span>15:00 · онлайн</span>
-              </div>
-            </article>
 
-            <div class="feed-head">
-              <h2>Последние новости</h2>
-              <span class="feed-head__count">24 публикации</span>
-              <button type="button" class="feed-head__sort">
-                <span>Сначала новые</span>
-                <svg
-                  class="icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
+        <div class="dashboard">
+          <section class="widget widget--wide" aria-labelledby="w-news">
+            <div class="widget__head">
+              <h2 id="w-news">Последние новости</h2>
+              <a href="news.html" class="widget__more">Все новости</a>
             </div>
-
-            <article class="card" data-category="product">
-              <div class="card__top">
-                <span class="card__category">Продукт</span>
-                <span class="card__time">Сегодня, 10:30</span>
-                <div class="card__actions">
-                  <button type="button" aria-label="Закрепить">
-                    <svg
-                      class="icon icon--pin"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 17v5" />
-                      <path
-                        d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-                      />
-                    </svg>
-                  </button>
-                  <button type="button" aria-label="Ещё">
-                    <svg
-                      class="icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="5" cy="12" r="1" />
-                      <circle cx="12" cy="12" r="1" />
-                      <circle cx="19" cy="12" r="1" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <h3 class="card__title">
-                Меньше рутины, больше фокуса: обновление платформы
-              </h3>
-              <p class="card__text">
-                Единый поиск, быстрые согласования и новый личный кабинет.<br />Рассказываем,
-                что изменилось и как это поможет в работе.
-              </p>
-              <div class="card__bottom">
-                <span class="card__author">Продуктовая команда</span>
-                <div class="card__tags">
-                  <a href="#">#обновления</a><a href="#">#сервисы</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card" data-category="team">
-              <div class="card__top">
-                <span class="card__category">Команда</span>
-                <span class="card__time">Вчера, 16:45</span>
-                <div class="card__actions">
-                  <button type="button" aria-label="Закрепить">
-                    <svg
-                      class="icon icon--pin"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 17v5" />
-                      <path
-                        d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-                      />
-                    </svg>
-                  </button>
-                  <button type="button" aria-label="Ещё">
-                    <svg
-                      class="icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="5" cy="12" r="1" />
-                      <circle cx="12" cy="12" r="1" />
-                      <circle cx="19" cy="12" r="1" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <h3 class="card__title">
-                Знакомьтесь: наша новая команда клиентского опыта
-              </h3>
-              <p class="card__text">
-                Кто стоит за заботой о клиентах, какие задачи решает команда<br />и
-                с какими вопросами к коллегам можно обратиться.
-              </p>
-              <div class="card__bottom">
-                <span class="card__author">Редакция портала</span>
-                <div class="card__tags">
-                  <a href="#">#люди</a><a href="#">#знакомство</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card" data-category="events">
-              <div class="card__top">
-                <span class="card__category">События</span>
-                <span class="card__time">25 ноября, 12:00</span>
-                <div class="card__actions">
-                  <button type="button" aria-label="Закрепить">
-                    <svg
-                      class="icon icon--pin"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 17v5" />
-                      <path
-                        d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"
-                      />
-                    </svg>
-                  </button>
-                  <button type="button" aria-label="Ещё">
-                    <svg
-                      class="icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="5" cy="12" r="1" />
-                      <circle cx="12" cy="12" r="1" />
-                      <circle cx="19" cy="12" r="1" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <h3 class="card__title">Неделя знаний: учимся новому вместе</h3>
-              <p class="card__text">
-                Пять дней, восемь открытых встреч и опыт коллег из разных
-                команд.<br />Выбирайте интересные темы и добавляйте встречи в
-                календарь.
-              </p>
-              <div class="card__bottom">
-                <span class="card__author">Команда развития</span>
-                <div class="card__tags">
-                  <a href="#">#обучение</a><a href="#">#события</a>
-                </div>
-                
-              </div>
-            </article>
-            <p class="news-empty" hidden>Ничего не найдено</p>
-
-            <button type="button" class="more-button">
-              Показать ещё
-              <svg
-                class="icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </button>
+            <ul class="widget__list" id="w-news-list"></ul>
           </section>
-          <aside class="filters-container">
-            <div class="filters">
-              <div class="filters__head">
-                <h2 class="filters__title">Фильтры</h2>
-                <button type="button" class="filters__reset">Сбросить</button>
-              </div>
 
-              <div class="filters__section">
-                <h3 class="filters__label">Популярные теги</h3>
-                <div class="filters__tags">
-                  <button type="button" class="filters__tag">#обновления</button>
-                  <button type="button" class="filters__tag">#люди</button>
-                  <button type="button" class="filters__tag">#обучение</button>
-                  <button type="button" class="filters__tag">#события</button>
-                  <button type="button" class="filters__tag">#сервисы</button>
-                  <button type="button" class="filters__tag">#знакомство</button>
-                  <button type="button" class="filters__tag">#стратегия</button>
-                  <button type="button" class="filters__tag">#культура</button>
-                </div>
-              </div>
+          <section class="widget" aria-labelledby="w-birthdays">
+            <div class="widget__head"><h2 id="w-birthdays">Дни рождения</h2></div>
+            <ul class="widget__list" id="w-birthdays-list"></ul>
+          </section>
 
-              <div class="filters__divider"></div>
-
-              <div class="filters__section filters__section--row">
-                <span class="filters__label filters__label--plain">Только закреплённые</span>
-                <label class="filters__switch">
-                  <input type="checkbox" class="filters__switch-input" aria-label="Только закреплённые" />
-                  <span class="filters__switch-track"></span>
-                </label>
-              </div>
-
-              <div class="filters__section">
-                <h3 class="filters__label">Период публикации</h3>
-                <div class="filters__select">
-                  <select class="filters__select-input" aria-label="Период публикации">
-                    <option value="all" selected>За всё время</option>
-                    <option value="day">За сегодня</option>
-                    <option value="week">За неделю</option>
-                    <option value="month">За месяц</option>
-                    <option value="year">За год</option>
-                  </select>
-                  <svg
-                    class="icon filters__select-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </div>
-              </div>
+          <section class="widget widget--wide" aria-labelledby="w-docs">
+            <div class="widget__head">
+              <h2 id="w-docs">Новые документы</h2>
+              <a href="documents.html" class="widget__more">Все документы</a>
             </div>
-          </aside>
+            <ul class="widget__list" id="w-docs-list"></ul>
+          </section>
+
+          <section class="widget" aria-labelledby="w-links">
+            <div class="widget__head">
+              <h2 id="w-links">Быстрые ссылки</h2>
+              <button type="button" class="widget__more" id="link-add" hidden>+ Добавить</button>
+            </div>
+            <ul class="widget__list" id="w-links-list"></ul>
+          </section>
         </div>
       </div>
     </main>
