@@ -2,4 +2,9 @@
 @import url(header-styles.css);
 @import url(navigation.css);
 @import url(news-block.css);
+@import url(dialog.css);
+
+@import url(employees.css);
+@import url(dashboard.css);
+@import url(documents.css);
 @import url(filter-style.css);

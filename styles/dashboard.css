@@ -1,0 +1,77 @@
+/* Главная */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.widget {
+  padding: 20px 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+}
+
+.widget--wide { grid-column: 1; }
+.widget:not(.widget--wide) { grid-column: 2; }
+
+.widget__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.widget__head h2 { font-size: 18px; }
+
+.widget__more { color: var(--accent-color); font-size: 13px; }
+.widget__more:hover { text-decoration: underline; }
+
+.widget__list { display: flex; flex-direction: column; gap: 4px; list-style: none; }
+
+.widget__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.widget__item:first-child { border-top: 0; }
+
+.widget__item--row { flex-direction: row; align-items: center; justify-content: space-between; }
+
+.widget__title { font-weight: 500; overflow-wrap: anywhere; }
+.widget__title:hover { color: var(--accent-color); text-decoration: underline; }
+
+.widget__meta { color: var(--text-muted); font-size: 12px; }
+.widget__meta--today { color: var(--accent-color); font-weight: 600; }
+
+.widget__empty { padding: 8px 0; color: var(--text-muted); font-size: 13px; }
+
+.widget__remove {
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.widget__remove:hover { background: var(--tag-bg); color: var(--text-color); }
+
+.search--wide { width: 100%; max-width: 720px; }
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 18px 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-color);
+}
+
+.search-results__group h3 { margin-bottom: 8px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+
