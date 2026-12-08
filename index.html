@@ -20,13 +20,17 @@
             />
           </div>
           <div class="header-center">
-            <div class="date-block">
-              <span id="day"></span>
-              <span id="month"></span>
-              <span id="weekday"></span>
-            </div>
+          <nav class="main-menu" aria-label="Разделы">
+            <a href="index.html" class="main-menu__link active" aria-current="page">Главная</a>
+            <a href="news.html" class="main-menu__link">Новости</a>
+            <a href="employees.html" class="main-menu__link">Сотрудники</a>
+            <a href="documents.html" class="main-menu__link">Документы</a>
+          </nav>
           </div>
           <div class="header-right">
+            <span class="user-name" id="user-name" hidden></span>
+            <button type="button" class="login-button" id="login-button">Войти</button>
+            <button type="button" class="logout-button" id="logout-button" hidden>Выйти</button>
             <button class="additionally">Дополнительно</button>
             <button
               type="button"
