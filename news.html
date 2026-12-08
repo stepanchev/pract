@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UZGA — Новости</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles/style-imports.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="header-left">
+            <img
+              src="assets/img/UZGA-logo-black.png"
+              alt="UZGA"
+              width="120"
+              height="30"
+            />
+          </div>
+          <div class="header-center">
+          <nav class="main-menu" aria-label="Разделы">
+            <a href="index.html" class="main-menu__link">Главная</a>
+            <a href="news.html" class="main-menu__link active" aria-current="page">Новости</a>
+            <a href="employees.html" class="main-menu__link">Сотрудники</a>
+            <a href="documents.html" class="main-menu__link">Документы</a>
+          </nav>
+          </div>
+          <div class="header-right">
+            <span class="user-name" id="user-name" hidden></span>
+            <button type="button" class="login-button" id="login-button">Войти</button>
+            <button type="button" class="logout-button" id="logout-button" hidden>Выйти</button>
+            <button class="additionally">Дополнительно</button>
+            <button
+              type="button"
+              class="them-controller"
+              id="them-switch"
+              aria-label="Switch theme"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="preview-icon"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                />
+              </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide-sun preview-icon hidden"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+                <path
+                  d="m4.93 4.93 1.41 1.41M17.66 17.66l1.41 1.41M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <div class="navigation-block">
+          <div class="news-title">
+            <h1>Новости</h1>
+            <button type="button" class="append-news-button" id="create-button" hidden>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span>Создать новость</span>
+            </button>
+          </div>
+          <div class="nav-bar">
+            <ul>
+              <li>
+                <button type="button" class="nav-button active" data-category="all">
+                  Все новости
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-button" data-category="company">Компания</button>
+              </li>
+              <li><button type="button" class="nav-button" data-category="team">Команда</button></li>
+              <li><button type="button" class="nav-button" data-category="events">События</button></li>
+            </ul>
+            <div class="search">
+              <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-search preview-icon"
+                 aria-hidden="true">
+                  <path d="m21 21-4.34-4.34" />
+                  <circle cx="11" cy="11" r="8" /></svg>
+              <input type="search" placeholder="Поиск по новостям" aria-label="Поиск по новостям" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="news-layout">
+          <section class="news-feeds-block" aria-label="Лента новостей">
+            <div id="pinned-slot"></div>
+
+            <div class="feed-head">
+              <h2>Последние новости</h2>
+              <span class="feed-head__count" id="news-count"></span>
+              <button type="button" class="feed-head__sort" id="sort-button">
+                <span>Сначала новые</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="news-list"></div>
+            <p class="news-empty" id="news-status" role="status" hidden></p>
+
+            <button type="button" class="more-button" id="more-button" hidden>
+              Показать ещё
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </section>
+          <aside class="filters-container" aria-label="Фильтры">
+            <div class="filters">
+              <div class="filters__head">
+                <h2 class="filters__title">Фильтры</h2>
+                <button type="button" class="filters__reset">Сбросить</button>
+              </div>
+
+              <div class="filters__section">
+                <h3 class="filters__label">Популярные теги</h3>
+                <div class="filters__tags">
+                  <button type="button" class="filters__tag">#обновления</button>
+                  <button type="button" class="filters__tag">#люди</button>
+                  <button type="button" class="filters__tag">#обучение</button>
+                  <button type="button" class="filters__tag">#события</button>
+                  <button type="button" class="filters__tag">#сервисы</button>
+                  <button type="button" class="filters__tag">#знакомство</button>
+                  <button type="button" class="filters__tag">#стратегия</button>
+                  <button type="button" class="filters__tag">#культура</button>
+                </div>
+              </div>
+
+              <div class="filters__divider"></div>
+
+              <div class="filters__section filters__section--row">
+                <span class="filters__label filters__label--plain">Только закреплённые</span>
+                <label class="filters__switch">
+                  <input type="checkbox" class="filters__switch-input" aria-label="Только закреплённые" />
+                  <span class="filters__switch-track"></span>
+                </label>
+              </div>
+
+              <div class="filters__section">
+                <h3 class="filters__label">Период публикации</h3>
+                <div class="filters__select">
+                  <select class="filters__select-input" aria-label="Период публикации">
+                    <option value="all" selected>За всё время</option>
+                    <option value="day">За сегодня</option>
+                    <option value="week">За неделю</option>
+                    <option value="month">За месяц</option>
+                    <option value="year">За год</option>
+                  </select>
+                  <svg
+                    class="icon filters__select-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <dialog class="dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <form method="dialog" class="dialog__form" id="auth-form">
+        <h2 id="auth-title">Вход</h2>
+        <label class="field" id="auth-name-field" hidden>
+          Имя
+          <input type="text" name="name" autocomplete="name" maxlength="60" />
+        </label>
+        <label class="field">
+          Email
+          <input type="email" name="email" autocomplete="email" required maxlength="100" />
+        </label>
+        <label class="field">
+          Пароль
+          <input type="password" name="password" autocomplete="current-password" required maxlength="100" />
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog__actions">
+          <button type="button" class="link-button" id="auth-switch">Нет аккаунта? Зарегистрироваться</button>
+          <button type="button" class="dialog__cancel" data-close>Отмена</button>
+          <button type="submit" class="dialog__submit">Войти</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="create-dialog" aria-labelledby="create-title">
+      <form method="dialog" class="dialog__form" id="create-form">
+        <h2 id="create-title">Новая новость</h2>
+        <label class="field">
+          Заголовок
+          <input type="text" name="title" required minlength="3" maxlength="150" />
+        </label>
+        <label class="field">
+          Категория
+          <select name="category" required>
+            <option value="company">Компания</option>
+            <option value="product">Продукт</option>
+            <option value="team">Команда</option>
+            <option value="events">События</option>
+          </select>
+        </label>
+        <label class="field">
+          Текст
+          <textarea name="text" rows="7" required minlength="3" maxlength="5000"></textarea>
+        </label>
+        <label class="field">
+          Теги через пробел или запятую (до 5)
+          <input type="text" name="tags" placeholder="обучение события" />
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__cancel" data-close>Отмена</button>
+          <button type="submit" class="dialog__submit">Опубликовать</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog dialog--article" id="article-dialog" aria-labelledby="article-title">
+      <article class="dialog__form">
+        <p class="article__meta" id="article-meta"></p>
+        <h2 id="article-title"></h2>
+        <p class="article__text" id="article-text"></p>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__cancel" data-close>Закрыть</button>
+        </div>
+      </article>
+    </dialog>
+
+    <script type="module" src="./scripts/scripts-imports.js"></script>
+  </body>
+</html>
