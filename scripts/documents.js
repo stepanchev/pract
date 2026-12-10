@@ -1,4 +1,3 @@
-// Страница документов: папки, поиск, загрузка, скачивание
 import { api, uploadFile } from "./api.js";
 import { getUser, isAdmin, canPublish } from "./auth.js";
 import { openDialog, submitWith } from "./dialogs.js";
@@ -18,7 +17,6 @@ const tools = document.getElementById("folder-tools");
 const folderEdit = document.getElementById("folder-edit");
 const folderDelete = document.getElementById("folder-delete");
 
-// Всё, что пришло с сервера, вставляется как текст (textContent), а не как HTML
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -46,7 +44,6 @@ function updateTools() {
   folderEdit.hidden = folderDelete.hidden = !isAdmin() || !state.folder;
 }
 
-// ----- Дерево папок -----
 function renderTree() {
   const children = new Map();
   folders.forEach((folder) => {
@@ -82,7 +79,6 @@ function renderTree() {
   tree.replaceChildren(makeButton("Все документы", null), branch(0));
 }
 
-// Список папок с отступами; exclude — папка, которую выбрать нельзя
 function fillFolders(select, emptyLabel, exclude = null) {
   select.replaceChildren(...(emptyLabel ? [new Option(emptyLabel, "")] : []));
   const walk = (parentId, depth) => {
@@ -96,7 +92,6 @@ function fillFolders(select, emptyLabel, exclude = null) {
   walk(null, 0);
 }
 
-// ----- Список документов -----
 async function removeDocument(doc) {
   if (!confirm(`Удалить документ «${doc.title}»?`)) return;
   try {

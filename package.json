@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "start": "node server/server.js",
-    "admin": "node server/make-admin.js"
+    "seed": "node server/seed.js",
+    "role": "node server/make-admin.js",
+    "test": "node --test tests/*.test.js"
   },
   "engines": {
     "node": ">=22.13"

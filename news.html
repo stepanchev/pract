@@ -261,10 +261,18 @@
             <option value="events">События</option>
           </select>
         </label>
-        <label class="field">
-          Текст
-          <textarea name="text" rows="7" required minlength="3" maxlength="5000"></textarea>
-        </label>
+        <div class="field">
+          <label for="news-text">Текст</label>
+          <div class="toolbar" id="news-toolbar" role="toolbar" aria-label="Форматирование">
+            <button type="button" data-format="bold" title="Жирный"><strong>Ж</strong></button>
+            <button type="button" data-format="italic" title="Курсив"><em>К</em></button>
+            <button type="button" data-format="list" title="Список">• Список</button>
+            <button type="button" data-format="link" title="Ссылка">Ссылка</button>
+          </div>
+          <textarea id="news-text" name="text" rows="7" required minlength="3" maxlength="5000"></textarea>
+          <span class="field__hint">Так текст будет выглядеть в новости:</span>
+          <div class="preview article__text" id="news-preview"></div>
+        </div>
         <label class="field">
           Теги через пробел или запятую (до 5)
           <input type="text" name="tags" placeholder="обучение события" />
@@ -281,7 +289,7 @@
       <article class="dialog__form">
         <p class="article__meta" id="article-meta"></p>
         <h2 id="article-title"></h2>
-        <p class="article__text" id="article-text"></p>
+        <div class="article__text" id="article-text"></div>
         <div class="dialog__actions">
           <button type="button" class="dialog__cancel" data-close>Закрыть</button>
         </div>

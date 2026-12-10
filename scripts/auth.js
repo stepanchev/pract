@@ -1,3 +1,4 @@
+// Вход, регистрация, выход
 import { api } from "./api.js";
 import { openDialog, submitWith } from "./dialogs.js";
 
@@ -17,8 +18,15 @@ function setUser(value) {
   user = value;
   userName.hidden = logoutButton.hidden = !user;
   loginButton.hidden = Boolean(user);
-  createButton.hidden = !canPublish();
-  userName.textContent = user ? `${user.name} · ${ROLE_NAMES[user.role]}` : "";
+  if (createButton) createButton.hidden = !canPublish();
+  userName.replaceChildren();
+  if (user) {
+    const link = document.createElement("a");
+    link.href = `employees.html?id=${user.id}`;
+    link.title = "Мой профиль";
+    link.textContent = `${user.name} · ${ROLE_NAMES[user.role]}`;
+    userName.append(link);
+  }
   document.dispatchEvent(new CustomEvent("userchange"));
 }
 

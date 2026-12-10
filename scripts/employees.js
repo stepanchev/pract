@@ -1,5 +1,5 @@
 // Страница сотрудников: список, поиск, оргструктура, карточка и редактирование
-import { api } from "./api.js";
+import { api, uploadFile } from "./api.js";
 import { getUser, isAdmin, ROLE_NAMES } from "./auth.js";
 import { openDialog, submitWith } from "./dialogs.js";
 
@@ -14,11 +14,24 @@ const countBox = document.getElementById("employees-count");
 const tree = document.getElementById("org-tree");
 const searchInput = document.getElementById("employee-search");
 
+// Всё, что пришло с сервера, вставляется как текст (textContent), а не как HTML
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+// Фото сотрудника или его инициалы
+function fillAvatar(node, person) {
+  if (person.photoUrl) {
+    const img = el("img");
+    img.src = person.photoUrl;
+    img.alt = "";
+    node.replaceChildren(img);
+  } else {
+    node.textContent = initials(person.name);
+  }
 }
 
 const initials = (name) =>
@@ -35,12 +48,14 @@ function setStatus(text) {
   statusBox.hidden = !text;
 }
 
+// ----- Оргструктура -----
 function renderTree() {
   const children = new Map();
   departments.forEach((dep) => {
     const key = dep.parentId ?? 0;
     children.set(key, [...(children.get(key) ?? []), dep]);
   });
+  // Число сотрудников отдела вместе с вложенными
   const total = (dep) => dep.count + (children.get(dep.id) ?? []).reduce((sum, child) => sum + total(child), 0);
 
   const makeButton = (label, id, count) => {
@@ -74,7 +89,9 @@ function renderTree() {
 function renderCard(person) {
   const card = el("button", "employee");
   card.type = "button";
-  card.append(el("span", "avatar", initials(person.name)));
+  const avatar = el("span", "avatar");
+  fillAvatar(avatar, person);
+  card.append(avatar);
   const info = el("span", "employee__info");
   info.append(
     el("span", "employee__name", person.name),
@@ -141,6 +158,7 @@ async function start() {
   }
   load();
 
+  // Переход из поиска: employees.html?id=ID открывает карточку (один раз)
   const linkedId = Number(new URLSearchParams(location.search).get("id"));
   if (linkedId && !openedFromLink) {
     openedFromLink = true;
@@ -157,6 +175,7 @@ searchInput.addEventListener("input", () => {
   }, 300);
 });
 
+// ----- Карточка сотрудника -----
 const cardDialog = document.getElementById("employee-dialog");
 const editButton = document.getElementById("employee-edit");
 let shown = null;
@@ -176,7 +195,7 @@ function detail(list, label, value, link) {
 
 function showCard(person) {
   shown = person;
-  document.getElementById("employee-avatar").textContent = initials(person.name);
+  fillAvatar(document.getElementById("employee-avatar"), person);
   document.getElementById("employee-name").textContent = person.name;
   document.getElementById("employee-position").textContent = person.position || "Должность не указана";
 
@@ -188,7 +207,11 @@ function showCard(person) {
   detail(list, "День рождения", formatBirthday(person.birthday));
   detail(list, "Роль", ROLE_NAMES[person.role]);
 
-  editButton.hidden = !(isAdmin() || getUser()?.id === person.id);
+  const mine = getUser()?.id === person.id;
+  editButton.hidden = !(isAdmin() || mine);
+  document.getElementById("employee-tools").hidden = !(isAdmin() || mine);
+  document.getElementById("photo-remove").hidden = !person.photoUrl;
+  document.getElementById("password-open").hidden = !mine;
   document.getElementById("employee-delete").hidden = !isAdmin() || getUser()?.id === person.id;
   openDialog(cardDialog);
 }
@@ -233,7 +256,7 @@ function openProfile(person) {
   field("email").required = field("password").required = creating;
   field("password").minLength = creating ? 8 : 0;
   profileForm.querySelectorAll("[data-create]").forEach((node) => (node.hidden = !creating));
-  profileForm.querySelectorAll("[data-admin]").forEach((node) => (node.hidden = !isAdmin()));
+  profileForm.querySelectorAll("[data-admin]").forEach((node) => (node.hidden = !isAdmin() || (creating && "edit" in node.dataset)));
 
   if (cardDialog.open) cardDialog.close();
   openDialog(profileDialog);
@@ -254,6 +277,7 @@ profileForm.addEventListener("submit", (event) => {
     if (isAdmin()) {
       body.departmentId = field("departmentId").value ? Number(field("departmentId").value) : null;
       body.role = field("role").value;
+      if (!creating && field("newPassword").value) body.password = field("newPassword").value;
     }
     if (creating) {
       body.email = field("email").value;
@@ -276,6 +300,51 @@ document.getElementById("employee-delete").addEventListener("click", async () =>
   } catch (error) {
     alert(error.message);
   }
+});
+
+// ----- Фото и пароль -----
+document.getElementById("photo-input").addEventListener("change", async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) return alert("Фото больше 2 МБ");
+  try {
+    showCard(await uploadFile(`/employees/${shown.id}/photo`, file));
+    start();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+document.getElementById("photo-remove").addEventListener("click", async () => {
+  try {
+    showCard(await api(`/employees/${shown.id}/photo`, { method: "DELETE" }));
+    start();
+  } catch (error) {
+    alert(error.message);
+  }
+});
+
+const passwordDialog = document.getElementById("password-dialog");
+const passwordForm = document.getElementById("password-form");
+
+document.getElementById("password-open").addEventListener("click", () => {
+  passwordForm.reset();
+  cardDialog.close();
+  openDialog(passwordDialog);
+});
+
+passwordForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitWith(passwordForm, async () => {
+    await api("/auth/password", {
+      method: "PATCH",
+      body: { current: passwordForm.elements.namedItem("current").value, password: passwordForm.elements.namedItem("password").value },
+    });
+    passwordDialog.close();
+    alert("Пароль изменён. На других устройствах нужно будет войти заново.");
+  });
 });
 
 // ----- Отделы -----
@@ -325,4 +394,5 @@ depDelete.addEventListener("click", async () => {
   }
 });
 
+// Список зависит от того, вошёл ли пользователь
 document.addEventListener("userchange", start);

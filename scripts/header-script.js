@@ -16,16 +16,3 @@ themeSwitch.addEventListener("click", () => {
   localStorage.setItem("theme", theme);
   setTheme(theme);
 });
-
-const date = new Date();
-
-document.getElementById("day").textContent = date.getDate();
-document.getElementById("month").textContent = date
-  .toLocaleDateString("ru-RU", { day: "numeric", month: "long" })
-  .split(" ")[1];
-document.getElementById("weekday").textContent = date.toLocaleDateString(
-  "ru-RU",
-  {
-    weekday: "long",
-  },
-);

@@ -1,3 +1,4 @@
+/* Вход / выход в шапке */
 .user-name { font-size: 13px; color: var(--text-muted); }
 
 .login-button,
@@ -103,6 +104,7 @@
 
 .article__text { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* Кнопки внутри карточек вместо ссылок-заглушек */
 .card__title-button {
   text-align: left;
   font: inherit;
@@ -163,3 +165,33 @@
   .search { width: 100%; min-width: 0; }
   .search > input { min-width: 0; }
 }
+
+/* Форматирование текста новости */
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.toolbar button {
+  padding: 4px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  font-size: 13px;
+}
+
+.toolbar button:hover { background: var(--tag-bg); }
+
+.field__hint { font-size: 12px; }
+
+.preview {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius);
+  color: var(--text-color);
+}
+
+.preview:empty::before { content: "Здесь появится результат"; color: var(--text-muted); }
+
+.article__text { white-space: normal; }
+.article__text p + p, .article__text ul { margin-top: 10px; }
+.article__text ul { padding-left: 22px; }
+.article__text a { color: var(--accent-color); text-decoration: underline; }

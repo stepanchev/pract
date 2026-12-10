@@ -1,9 +1,11 @@
+// Главная: последние новости, документы, дни рождения, быстрые ссылки, общий поиск
 import { api } from "./api.js";
 import { getUser, isAdmin } from "./auth.js";
 import { openDialog, submitWith } from "./dialogs.js";
 
 const CATEGORY_NAMES = { company: "Компания", product: "Продукт", team: "Команда", events: "События" };
 
+// Всё, что пришло с сервера, вставляется как текст (textContent), а не как HTML
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -51,6 +53,7 @@ async function loadNews() {
   }
 }
 
+// ----- Остальные блоки (после входа) -----
 async function loadDocuments() {
   try {
     const data = await api("/documents");

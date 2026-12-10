@@ -75,3 +75,7 @@
 
 .search-results__group h3 { margin-bottom: 8px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
 
+@media (max-width: 960px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+  .widget--wide, .widget:not(.widget--wide) { grid-column: 1; }
+}

@@ -157,6 +157,13 @@
           </div>
         </div>
         <dl class="employee-card__list" id="employee-details"></dl>
+        <div class="employee-card__tools" id="employee-tools" hidden>
+          <label class="org__tool">Загрузить фото
+            <input type="file" id="photo-input" accept="image/png,image/jpeg" hidden />
+          </label>
+          <button type="button" class="org__tool" id="photo-remove" hidden>Удалить фото</button>
+          <button type="button" class="org__tool" id="password-open" hidden>Сменить пароль</button>
+        </div>
         <div class="dialog__actions">
           <button type="button" class="link-button" id="employee-delete" hidden>Удалить сотрудника</button>
           <button type="button" class="dialog__cancel" data-close>Закрыть</button>
@@ -174,6 +181,9 @@
         <label class="field">Должность<input type="text" name="position" maxlength="100" /></label>
         <label class="field">Телефон<input type="tel" name="phone" maxlength="30" placeholder="+7 (495) 000-00-00" /></label>
         <label class="field">День рождения<input type="date" name="birthday" min="1900-01-01" /></label>
+        <label class="field" data-admin data-edit hidden>Новый пароль (необязательно, от 8 символов)
+          <input type="text" name="newPassword" autocomplete="off" maxlength="100" />
+        </label>
         <label class="field" data-admin hidden>Отдел
           <select name="departmentId"></select>
         </label>
@@ -188,6 +198,19 @@
         <div class="dialog__actions">
           <button type="button" class="dialog__cancel" data-close>Отмена</button>
           <button type="submit" class="dialog__submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="password-dialog" aria-labelledby="password-title">
+      <form method="dialog" class="dialog__form" id="password-form">
+        <h2 id="password-title">Смена пароля</h2>
+        <label class="field">Текущий пароль<input type="password" name="current" autocomplete="current-password" required maxlength="100" /></label>
+        <label class="field">Новый пароль (от 8 символов)<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="100" /></label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__cancel" data-close>Отмена</button>
+          <button type="submit" class="dialog__submit">Сменить</button>
         </div>
       </form>
     </dialog>

@@ -1,3 +1,4 @@
 import "./header-script.js";
-import "./navigation.js"
-import "./feed.js"
+import "./auth.js";
+import "./news.js";
+import "./filters.js";

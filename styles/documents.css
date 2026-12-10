@@ -45,3 +45,15 @@
 .document__remove { color: var(--text-muted); font-size: 13px; }
 .document__remove:hover { color: var(--text-color); text-decoration: underline; }
 
+@media (max-width: 640px) {
+  .document { flex-wrap: wrap; }
+  .document__info { flex-basis: calc(100% - 70px); }
+  .document__actions { width: 100%; justify-content: flex-end; }
+}
+
+.user-name { margin-left: 16px; }
+
+@media (max-width: 640px) {
+  .news-title { flex-wrap: wrap; }
+  .news-title .append-news-button { width: 100%; justify-content: center; }
+}

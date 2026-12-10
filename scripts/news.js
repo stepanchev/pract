@@ -1,16 +1,22 @@
+// Лента новостей: загрузка с сервера, фильтры, поиск, создание, закрепление
 import { api } from "./api.js";
-import { canPublish, isAdmin } from "./auth.js";
+import { canPublish, getUser, isAdmin } from "./auth.js";
+import { initToolbar, plainText, renderRichText } from "./richtext.js";
 import { openDialog, submitWith } from "./dialogs.js";
 
 const CATEGORY_NAMES = { company: "Компания", product: "Продукт", team: "Команда", events: "События" };
 
 const ICONS = {
   pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
 };
 
-const state = { category: "all", search: "", sort: "new", page: 1, items: [], total: 0, hasMore: false };
+const state = {
+  category: "all", search: "", sort: "new", tag: "", pinned: false, since: "",
+  page: 1, items: [], total: 0, hasMore: false,
+};
 let requestId = 0;
 
 const pinnedSlot = document.getElementById("pinned-slot");
@@ -22,6 +28,7 @@ const sortButton = document.getElementById("sort-button");
 const searchInput = document.querySelector(".search > input");
 const navButtons = document.querySelectorAll(".nav-button");
 
+// Всё, что пришло с сервера, вставляется как текст (textContent), а не как HTML
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -37,7 +44,7 @@ function icon(name, className = "icon") {
   for (const [key, value] of Object.entries({ fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" })) {
     svg.setAttribute(key, value);
   }
-  svg.innerHTML = ICONS[name]; 
+  svg.innerHTML = ICONS[name]; // только наши константы
   return svg;
 }
 
@@ -63,23 +70,24 @@ function formatDate(iso) {
 function tagsBlock(item) {
   const box = el("div", "card__tags");
   item.tags.forEach((tag) => {
-    box.append(button("tag", null, () => setSearch(tag), document.createTextNode(`#${tag}`)));
+    box.append(button("tag", null, () => setTag(tag), document.createTextNode(`#${tag}`)));
   });
   return box;
 }
 
-function setSearch(value) {
-  searchInput.value = value;
-  state.search = value;
+// Клик по тегу в карточке включает тот же фильтр, что и тег в панели
+function setTag(tag) {
+  state.tag = tag;
+  document.dispatchEvent(new CustomEvent("tagsearch", { detail: tag }));
   load(true);
 }
 
-//Карточка  
+// ----- Карточка и закреплённая новость -----
 function readArticle(item) {
   document.getElementById("article-meta").textContent =
     `${CATEGORY_NAMES[item.category]} · ${formatDate(item.createdAt)} · ${item.author}`;
   document.getElementById("article-title").textContent = item.title;
-  document.getElementById("article-text").textContent = item.text;
+  renderRichText(document.getElementById("article-text"), item.text);
   openDialog(document.getElementById("article-dialog"));
 }
 
@@ -102,12 +110,16 @@ async function removeNews(item) {
   }
 }
 
+// Править может администратор или автор-редактор
+const canEdit = (item) => isAdmin() || (getUser()?.role === "editor" && getUser().id === item.authorId);
+
 function renderCard(item) {
   const card = el("article", "card");
   card.dataset.category = item.category;
 
   const top = el("div", "card__top");
   const actions = el("div", "card__actions");
+  if (canEdit(item)) actions.append(button("", "Изменить", () => openNewsForm(item), icon("edit")));
   if (isAdmin()) {
     const pin = button("", "Закрепить", () => togglePin(item), icon("pin", "icon icon--pin"));
     pin.setAttribute("aria-pressed", "false");
@@ -121,7 +133,7 @@ function renderCard(item) {
   const bottom = el("div", "card__bottom");
   bottom.append(el("span", "card__author", item.author), tagsBlock(item));
 
-  card.append(top, title, el("p", "card__text", item.text), bottom);
+  card.append(top, title, el("p", "card__text", plainText(item.text)), bottom);
   return card;
 }
 
@@ -134,6 +146,7 @@ function renderPinned(item) {
   const badge = el("span", "pinned__badge");
   badge.append(icon("pin", "icon icon--pin"), "Закреплено");
   head.append(badge);
+  if (canEdit(item)) head.append(button("pinned__unpin", null, () => openNewsForm(item), document.createTextNode("Изменить")));
   if (isAdmin()) head.append(button("pinned__unpin", null, () => togglePin(item), document.createTextNode("Открепить")));
 
   const content = el("div", "pinned__content");
@@ -143,7 +156,7 @@ function renderPinned(item) {
   const link = button("pinned__link", null, () => readArticle(item), document.createTextNode("Читать новость "));
   link.append(icon("arrow"));
   footer.append(link, el("span", "pinned__meta", `${CATEGORY_NAMES[item.category]} · ${item.author}`));
-  content.append(title, el("p", "pinned__text", item.text), footer);
+  content.append(title, el("p", "pinned__text", plainText(item.text)), footer);
 
   const dateBox = el("div", "pinned__date");
   const day = el("time", "pinned__day", String(date.getDate()).padStart(2, "0"));
@@ -159,6 +172,7 @@ function renderPinned(item) {
 }
 
 function render() {
+  // Закреплённая новость приходит с сервера первой
   const pinned = state.items[0]?.isPinned ? state.items[0] : null;
   pinnedSlot.replaceChildren(...(pinned ? [renderPinned(pinned)] : []));
   list.replaceChildren(...state.items.filter((item) => item !== pinned).map(renderCard));
@@ -178,11 +192,14 @@ function setStatus(text) {
 }
 
 async function load(reset) {
-  const id = ++requestId; 
+  const id = ++requestId; // ответ устаревшего запроса игнорируем
   if (reset) state.page = 1;
 
   const params = new URLSearchParams({ category: state.category, sort: state.sort, page: state.page });
   if (state.search.trim()) params.set("search", state.search.trim());
+  if (state.tag) params.set("tag", state.tag);
+  if (state.pinned) params.set("pinned", "1");
+  if (state.since) params.set("since", state.since);
 
   moreButton.disabled = true;
   try {
@@ -204,7 +221,7 @@ async function load(reset) {
   render();
 }
 
-// yправление 
+// ----- Управление -----
 navButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     navButtons.forEach((other) => other.classList.remove("active"));
@@ -234,26 +251,58 @@ moreButton.addEventListener("click", () => {
   load(false);
 });
 
+// После входа или выхода меняются кнопки администратора
 document.addEventListener("userchange", render);
 
+// Панель фильтров (теги, закреплённые, период)
+document.addEventListener("filterschange", (event) => {
+  Object.assign(state, event.detail);
+  load(true);
+});
+
+// ----- Создание и правка новости -----
 const createDialog = document.getElementById("create-dialog");
 const createForm = document.getElementById("create-form");
+const preview = document.getElementById("news-preview");
+const textArea = createForm.elements.namedItem("text");
+let editing = null;
+
+initToolbar(document.getElementById("news-toolbar"), textArea);
+textArea.addEventListener("input", () => renderRichText(preview, textArea.value));
+
+function openNewsForm(item) {
+  editing = item ?? null;
+  document.getElementById("create-title").textContent = item ? "Изменить новость" : "Новая новость";
+  createForm.querySelector(".dialog__submit").textContent = item ? "Сохранить" : "Опубликовать";
+  createForm.reset();
+  if (item) {
+    createForm.elements.namedItem("title").value = item.title;
+    createForm.elements.namedItem("category").value = item.category;
+    textArea.value = item.text;
+    createForm.elements.namedItem("tags").value = item.tags.join(" ");
+  }
+  renderRichText(preview, textArea.value);
+  openDialog(createDialog);
+}
 
 document.getElementById("create-button").addEventListener("click", () => {
-  if (!canPublish()) return;
-  createForm.reset();
-  openDialog(createDialog);
+  if (canPublish()) openNewsForm(null);
 });
 
 createForm.addEventListener("submit", (event) => {
   event.preventDefault();
   submitWith(createForm, async () => {
     const data = Object.fromEntries(new FormData(createForm));
-    const tags = data.tags.split(/[\s,]+/).filter(Boolean);
-    await api("/news", { method: "POST", body: { title: data.title, text: data.text, category: data.category, tags } });
+    const body = { title: data.title, text: data.text, category: data.category, tags: data.tags.split(/[\s,]+/).filter(Boolean) };
+    if (editing) await api(`/news/${editing.id}`, { method: "PATCH", body });
+    else await api("/news", { method: "POST", body });
     createDialog.close();
     load(true);
   });
 });
 
 load(true);
+
+// Переход из поиска: news.html?read=ID открывает новость
+const readId = Number(new URLSearchParams(location.search).get("read"));
+if (readId) api(`/news/${readId}`).then(readArticle).catch(() => {});

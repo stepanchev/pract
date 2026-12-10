@@ -246,3 +246,14 @@
 .more-button:hover {
   background: var(--tag-bg);
 }
+
+@media (max-width: 960px) {
+  .news-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .pinned { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .pinned__date { display: none; }
+  .card { padding: 16px; }
+  .card__top { flex-wrap: wrap; gap: 8px 12px; }
+}

@@ -6,6 +6,7 @@ const resetButton = document.querySelector(".filters__reset");
 
 let tag = "";
 
+// Начало периода считаем в часовом поясе пользователя и отправляем серверу готовой датой
 function periodStart(period) {
   const date = new Date();
   date.setHours(0, 0, 0, 0);
@@ -49,6 +50,8 @@ resetButton.addEventListener("click", () => {
   });
   notify();
 });
+
+// Клик по тегу в карточке тоже включает фильтр: подсветим его и в панели
 document.addEventListener("tagsearch", (event) => {
   tag = "";
   tagButtons.forEach((btn) => {

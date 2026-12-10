@@ -171,3 +171,9 @@
   pointer-events: none;
   color: var(--text-muted);
 }
+/* Выбранный тег */
+.filters__tag.active {
+  background-color: var(--button-bg);
+  border-color: var(--button-bg);
+  color: var(--text-color-light);
+}

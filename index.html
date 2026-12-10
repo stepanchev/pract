@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>UZGA</title>
+    <title>UZGA — Главная</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="styles/style-imports.css" />
   </head>
@@ -80,7 +81,7 @@
       </div>
     </header>
     <main>
-       <div class="container">
+      <div class="container">
         <div class="navigation-block">
           <div class="news-title">
             <h1>Главная</h1>
@@ -127,6 +128,46 @@
         </div>
       </div>
     </main>
-    <script type="module" src="./scripts/scripts-imports.js"></script>
+
+    <dialog class="dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <form method="dialog" class="dialog__form" id="auth-form">
+        <h2 id="auth-title">Вход</h2>
+        <label class="field" id="auth-name-field" hidden>
+          Имя
+          <input type="text" name="name" autocomplete="name" maxlength="60" />
+        </label>
+        <label class="field">
+          Email
+          <input type="email" name="email" autocomplete="email" required maxlength="100" />
+        </label>
+        <label class="field">
+          Пароль
+          <input type="password" name="password" autocomplete="current-password" required maxlength="100" />
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog__actions">
+          <button type="button" class="link-button" id="auth-switch">Нет аккаунта? Зарегистрироваться</button>
+          <button type="button" class="dialog__cancel" data-close>Отмена</button>
+          <button type="submit" class="dialog__submit">Войти</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="link-dialog" aria-labelledby="link-title">
+      <form method="dialog" class="dialog__form" id="link-form">
+        <h2 id="link-title">Новая ссылка</h2>
+        <label class="field">Название<input type="text" name="title" required minlength="2" maxlength="40" /></label>
+        <label class="field">Адрес (https://… или страница сайта, например documents.html)
+          <input type="text" name="url" required maxlength="300" />
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="dialog__actions">
+          <button type="button" class="dialog__cancel" data-close>Отмена</button>
+          <button type="submit" class="dialog__submit">Добавить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./scripts/dashboard-page.js"></script>
   </body>
 </html>

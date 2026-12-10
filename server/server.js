@@ -5,6 +5,9 @@ import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as auth from "./auth.js";
 import * as news from "./news.js";
+import * as employees from "./employees.js";
+import * as documents from "./documents.js";
+import * as dashboard from "./dashboard.js";
 import { HttpError, send } from "./http.js";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -15,11 +18,38 @@ const routes = [
   ["POST", /^\/api\/auth\/login$/, auth.login],
   ["POST", /^\/api\/auth\/logout$/, auth.logout],
   ["GET", /^\/api\/auth\/me$/, auth.me],
+  ["PATCH", /^\/api\/auth\/password$/, auth.changePassword],
   ["GET", /^\/api\/news$/, news.list],
   ["POST", /^\/api\/news$/, news.create],
   ["GET", /^\/api\/news\/(\d+)$/, news.getOne],
+  ["PATCH", /^\/api\/news\/(\d+)$/, news.update],
   ["PATCH", /^\/api\/news\/(\d+)\/pin$/, news.pin],
   ["DELETE", /^\/api\/news\/(\d+)$/, news.remove],
+  ["GET", /^\/api\/employees$/, employees.list],
+  ["POST", /^\/api\/employees$/, employees.create],
+  ["GET", /^\/api\/employees\/(\d+)$/, employees.getOne],
+  ["DELETE", /^\/api\/employees\/(\d+)$/, employees.remove],
+  ["GET", /^\/api\/employees\/(\d+)\/photo$/, employees.getPhoto],
+  ["POST", /^\/api\/employees\/(\d+)\/photo$/, employees.uploadPhoto],
+  ["DELETE", /^\/api\/employees\/(\d+)\/photo$/, employees.deletePhoto],
+  ["PATCH", /^\/api\/employees\/(\d+)$/, employees.update],
+  ["GET", /^\/api\/departments$/, employees.departments],
+  ["POST", /^\/api\/departments$/, employees.createDepartment],
+  ["PATCH", /^\/api\/departments\/(\d+)$/, employees.updateDepartment],
+  ["DELETE", /^\/api\/departments\/(\d+)$/, employees.removeDepartment],
+  ["GET", /^\/api\/folders$/, documents.folders],
+  ["POST", /^\/api\/folders$/, documents.createFolder],
+  ["PATCH", /^\/api\/folders\/(\d+)$/, documents.updateFolder],
+  ["DELETE", /^\/api\/folders\/(\d+)$/, documents.removeFolder],
+  ["GET", /^\/api\/documents$/, documents.list],
+  ["POST", /^\/api\/documents$/, documents.upload],
+  ["GET", /^\/api\/documents\/(\d+)\/download$/, documents.download],
+  ["DELETE", /^\/api\/documents\/(\d+)$/, documents.remove],
+  ["GET", /^\/api\/birthdays$/, dashboard.birthdays],
+  ["GET", /^\/api\/search$/, dashboard.search],
+  ["GET", /^\/api\/quick-links$/, dashboard.listLinks],
+  ["POST", /^\/api\/quick-links$/, dashboard.createLink],
+  ["DELETE", /^\/api\/quick-links\/(\d+)$/, dashboard.removeLink],
 ];
 
 const TYPES = {
@@ -35,7 +65,7 @@ async function serveStatic(res, pathname) {
   const path = pathname === "/" ? "/index.html" : decodeURIComponent(pathname);
   const file = resolve(join(ROOT, path));
   const allowed =
-    file === resolve(ROOT, "index.html") ||
+    ["index.html", "news.html", "employees.html", "documents.html"].some((page) => file === resolve(ROOT, page)) ||
     ["styles", "scripts", "assets"].some((dir) => file.startsWith(resolve(ROOT, dir) + sep));
   if (!allowed) throw new HttpError(404, "Не найдено");
 
